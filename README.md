@@ -12,6 +12,8 @@ building the hard parts.
 
 ## Read these first
 
+- **[`PRODUCT.md`](./PRODUCT.md)** — the product plan: problem, who it's for,
+  what we're validating, roadmap, and integration plan.
 - **[`design.md`](./design.md)** — architecture, principles, and where every
   setting lives. Read before changing anything.
 - **[`FAKE_VS_REAL.md`](./FAKE_VS_REAL.md)** — exactly what's simulated vs. real,

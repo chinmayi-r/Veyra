@@ -74,11 +74,18 @@ Legend: 🟥 Fake · 🟧 Partly real · 🟩 Real
   `config.learning.insightThreshold` is set to `1` so the moment triggers
   immediately in a demo — raise it for realism.
 
-### 🟥 Follow-up & reply drafting
-- **Now:** templated strings personalized with the customer's first name; the
-  reply does tiny keyword routing (e.g. "laminate"). See `services/mock/followUp.ts`.
-- **Real:** LLM drafting with full thread context; real outbound SMS/email
-  (e.g. Twilio/SendGrid) and inbound handling via webhooks.
+### 🟥 Follow-up & reply drafting + sending
+- **Now (drafting):** templated strings personalized with the customer's first
+  name; the reply does tiny keyword routing (e.g. "laminate"). See
+  `services/mock/followUp.ts`.
+- **Now (sending):** "Send" only appends a bubble to the on-screen conversation
+  (`app/follow-up/page.tsx`). Nothing leaves the app — no SMS/email is sent.
+  Note: *drafting* is behind the service seam, but *sending* is **not abstracted
+  yet** — there is no `MessagingService`. Adding one is the first real-integration
+  step.
+- **Real:** LLM drafting with full thread context; a `MessagingService` for real
+  outbound SMS/email (e.g. Twilio/SendGrid) and inbound handling via webhooks.
+  Carrier compliance (A2P 10DLC, TCPA consent) gates real SMS — see PRODUCT.md.
 
 ### 🟥 Customer reply in Demo Flow 2
 - **Now:** after the contractor sends, the page injects a scripted reply
@@ -87,8 +94,8 @@ Legend: 🟥 Fake · 🟧 Partly real · 🟩 Real
 
 ### 🟥 Dashboard stats, leads, Phase-2 insights
 - **Now:** fixed sample numbers/lists in `data/seed.ts` and `config.outcomeInsights`
-  (chosen to match the pitch deck). The dashboard stats are **not** a rollup of
-  the leads list.
+  (illustrative values chosen to tell the vision story). The dashboard stats are
+  **not** a rollup of the leads list.
 - **Real:** compute from a real datastore of leads, estimates, and outcomes
   behind authentication.
 

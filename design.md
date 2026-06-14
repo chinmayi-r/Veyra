@@ -9,8 +9,10 @@
   customers and see what they react to — not to be a finished product.
 - **What we're validating:** does the "it learns how *you* price" idea make
   contractors light up? (See the demo script at the bottom.)
-- **Companion doc:** [`FAKE_VS_REAL.md`](./FAKE_VS_REAL.md) tracks exactly which
-  parts are real vs. simulated, and how to swap each fake for a real backend.
+- **Companion docs:** [`PRODUCT.md`](./PRODUCT.md) is the product plan (problem,
+  who, roadmap, integration); [`FAKE_VS_REAL.md`](./FAKE_VS_REAL.md) tracks
+  exactly which parts are real vs. simulated, and how to swap each fake for a
+  real backend.
 
 ---
 
